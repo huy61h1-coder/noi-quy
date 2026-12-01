@@ -1,54 +1,38 @@
 # Trợ lý Nội quy Lao động AEON Việt Nam
 
-Gói chatbot hỏi đáp tiếng Việt cho website chạy PHP trên hosting Mắt Bão. Toàn bộ nội dung tra cứu nằm trong kho chữ OCR cục bộ; gói triển khai không chứa PDF hoặc ảnh nội quy.
+Chatbot hỏi đáp tiếng Việt chạy bằng PHP trên hosting Mắt Bão. Repo này được sắp xếp để **thư mục gốc của repo cũng là thư mục web**: index.php, api/ và assets/ nằm cùng cấp.
+
+## Triển khai trên Mắt Bão cPanel
+
+Mắt Bão hướng dẫn đặt mã nguồn website Linux trong public_html. Với domain phụ hoặc addon domain, hãy dùng đúng Document Root đang hiển thị trong cPanel.
+
+1. Trong cPanel, mở **File Manager** và vào Document Root của domain (thường là public_html).
+2. Có thể clone repo bằng Git Version Control của cPanel vào Document Root. Nếu tải Source code ZIP từ GitHub, GitHub giải nén vào một thư mục con; hãy chuyển nội dung bên trong thư mục đó vào Document Root. Thư mục này cần có trực tiếp index.php, .htaccess, api/, assets/ và private/. Không để ứng dụng nằm thêm một lớp thư mục như public_html/noi-quy-main/index.php.
+3. .htaccess ưu tiên index.php trước index.html, để trang giữ lại từ trình dựng website không che ứng dụng. Nếu hosting không áp dụng .htaccess, hãy đổi tên trang giữ chỗ index.html.
+4. Trong phần quản lý PHP của cPanel, chọn PHP 8.1 trở lên (nên chọn phiên bản mới nhất được hosting cung cấp) và bật extension cURL.
+5. Sao chép private/config.example.php thành private/config.php rồi điền khóa OpenAI API vào openai_api_key. Tệp cấu hình thật bị loại khỏi Git bằng .gitignore; đừng commit khóa API.
+6. Cấp quyền ghi cho private/storage/rate-limits/. Nếu cần, có thể chuyển private/ lên một cấp phía trên Document Root; API tự tìm kho dữ liệu ở vị trí đó. Khi để private/ bên trong Document Root, .htaccess trong thư mục chặn truy cập HTTP.
+7. Mở domain bằng HTTPS. Tích chọn đồng ý về dữ liệu trước khi gửi câu hỏi.
+
+Mắt Bão có hướng dẫn về [thư mục gốc website và quản lý PHP trên cPanel](https://wiki.matbao.net/kb/huong-dan-quan-tri-dich-vu-hosting-linux-premium/) và [đưa mã nguồn vào public_html](https://wiki.matbao.net/kb/huong-dan-di-chuyen-du-lieu-website/).
 
 ## Kho nội dung
 
-- `private/knowledge/articles.json`: mục lục 69 Điều, từ khóa và vị trí trang in.
-- `private/knowledge/text/pages.json`: 84 đoạn OCR theo trang in 6–88 và trang bìa sau; mỗi đoạn ghi ảnh nguồn, mặt trang và điểm OCR.
-- `private/knowledge/text/noi-quy-lao-dong-full-text.md`: mục lục và bản chữ OCR đầy đủ để người quản trị tra soát.
-- `private/knowledge/text/muc-luc.md`: mục lục tra cứu Điều 1–69.
-- `private/knowledge/text/ocr-review.md`: danh sách trang cần rà soát thêm.
+- private/knowledge/articles.json: mục lục 69 Điều, từ khóa và vị trí trang in.
+- private/knowledge/text/pages.json: 84 đoạn OCR theo trang in 6–88 và trang bìa sau; mỗi đoạn ghi ảnh nguồn, mặt trang và điểm OCR.
+- private/knowledge/text/noi-quy-lao-dong-full-text.md: mục lục và bản chữ OCR đầy đủ để quản trị viên tra soát.
+- private/knowledge/text/muc-luc.md: mục lục tra cứu Điều 1–69.
+- private/knowledge/text/ocr-review.md: danh sách trang cần rà soát thêm.
 
-Ảnh gốc và PDF được giữ ở workspace cục bộ, không nằm trong gói website. Bản chữ được nhận dạng từ ảnh chụp nên có thể sai dấu, từ hoặc số. Tám trang có điểm OCR dưới 80% được đánh dấu trong dữ liệu và báo cáo: trang in 7, 12, 29, 45, 75, 77, 79 và 81. Đối chiếu PDF gốc trước khi chốt con số, thời hạn, mức tiền hoặc hình thức kỷ luật.
+Ảnh gốc và PDF không nằm trong gói triển khai. Bản chữ được nhận dạng từ ảnh chụp nên có thể sai dấu, từ hoặc số. Tám trang có điểm OCR dưới 80% được đánh dấu: trang in 7, 12, 29, 45, 75, 77, 79 và 81. Đối chiếu bản gốc trước khi chốt con số, thời hạn, mức tiền hoặc hình thức kỷ luật.
 
-## Điều kiện hosting
+## Cách tra cứu và dữ liệu
 
-- PHP 8.1 trở lên; chọn nhánh PHP còn được cập nhật bảo mật.
-- Extension cURL được bật.
-- Hosting cho phép gọi HTTPS đến OpenAI API.
-- API key có quyền gọi Responses API và hạn mức thanh toán phù hợp.
-
-## Cấu trúc triển khai
-
-Tải các tệp bên trong `public_html/` vào thư mục web của domain. Tải thư mục `private/` cạnh thư mục web, bên ngoài web root:
-
-```text
-/home/TEN_TAI_KHOAN/public_html/index.php
-/home/TEN_TAI_KHOAN/private/config.php
-/home/TEN_TAI_KHOAN/private/knowledge/articles.json
-/home/TEN_TAI_KHOAN/private/knowledge/text/pages.json
-```
-
-Nếu Mắt Bão đặt thư mục riêng ở vị trí khác, cấu hình biến môi trường `NOI_QUY_PRIVATE_DIR` trỏ đến thư mục `private`.
-
-## Cài đặt
-
-1. Sao chép `private/config.example.php` thành `private/config.php`.
-2. Điền API key vào `openai_api_key`; không đặt khóa trong `public_html`, JavaScript, ảnh chụp màn hình hoặc nơi lưu trữ công khai.
-3. Bật HTTPS/SSL cho domain.
-4. Cấp quyền ghi cho `private/storage/rate-limits`; các thư mục nội dung chỉ cần quyền đọc.
-5. Mở website, đọc thông báo dữ liệu và chọn đồng ý trước khi gửi câu hỏi.
-
-`private/.htaccess` và `private/storage/.htaccess` chặn truy cập HTTP nếu hosting không thể đặt `private` ngoài web root. Đặt ngoài web root vẫn là cấu hình được khuyến nghị.
-
-## Cách tra cứu và xử lý dữ liệu
-
-- Máy chủ tìm cục bộ trong toàn bộ văn bản OCR và mục lục Điều 1–69, sau đó gửi tối đa 4 cặp trang nguồn (tối đa 8 đoạn trang in) liên quan đến OpenAI API để tạo câu trả lời.
-- Câu hỏi, tối đa 8 lượt hội thoại gần nhất và các đoạn OCR liên quan được gửi đến API. Ảnh và PDF không được gửi.
-- Yêu cầu đặt `store=false`; ứng dụng không lưu nội dung hội thoại vào cơ sở dữ liệu. Lịch sử hội thoại chỉ nằm trong bộ nhớ tab trình duyệt.
+- Máy chủ tìm cục bộ trong toàn bộ văn bản OCR và mục lục, sau đó gửi tối đa 4 cặp trang nguồn (tối đa 8 đoạn trang in) đến OpenAI API để tạo câu trả lời.
+- Câu hỏi, tối đa 8 lượt hội thoại gần nhất và các đoạn OCR liên quan được gửi đến API. Ảnh/PDF không được gửi.
+- Yêu cầu API đặt store=false; ứng dụng không lưu hội thoại vào cơ sở dữ liệu. Lịch sử chỉ nằm trong bộ nhớ tab trình duyệt.
 - Không nhập mã nhân viên, thông tin sức khỏe hoặc dữ liệu cá nhân.
 - Trợ lý dẫn Điều và trang in, không tự kết luận cá nhân vi phạm, hình thức kỷ luật hoặc trách nhiệm bồi thường.
-- Văn bản ghi ngày trên trang ký là 01/11/2023; chưa xác minh đó là ngày hiệu lực hoặc phiên bản mới nhất.
+- Trang ký tên ghi ngày 01/11/2023; chưa xác minh đó là ngày hiệu lực hoặc phiên bản mới nhất.
 
-Chi phí phụ thuộc mô hình và lượng văn bản gửi mỗi lượt. Có thể đổi tên mô hình trong `private/config.php`.
+Chi phí phụ thuộc mô hình và lượng văn bản gửi mỗi lượt. Có thể đổi tên mô hình trong private/config.php.

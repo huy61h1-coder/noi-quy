@@ -2,3 +2,4 @@ private/config.php
 .env
 *.log
 .ocr-cache/
+private/knowledge/pages/

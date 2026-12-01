@@ -315,10 +315,25 @@ if (!extension_loaded('curl')) {
 }
 
 $privateDirSetting = getenv('NOI_QUY_PRIVATE_DIR');
-$privateDir = is_string($privateDirSetting) && $privateDirSetting !== ''
-    ? $privateDirSetting
-    : dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'private';
-$privateDir = realpath($privateDir) ?: '';
+$privateCandidates = is_string($privateDirSetting) && $privateDirSetting !== ''
+    ? [$privateDirSetting]
+    : [
+        dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'private',
+        dirname(__DIR__) . DIRECTORY_SEPARATOR . 'private',
+    ];
+$privateDir = '';
+foreach ($privateCandidates as $privateCandidate) {
+    $resolvedPrivate = realpath($privateCandidate);
+    if ($resolvedPrivate === false || !is_dir($resolvedPrivate)) {
+        continue;
+    }
+    $hasKnowledge = is_file($resolvedPrivate . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'articles.json')
+        && is_file($resolvedPrivate . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'text' . DIRECTORY_SEPARATOR . 'pages.json');
+    if ($hasKnowledge) {
+        $privateDir = $resolvedPrivate;
+        break;
+    }
+}
 $configPath = $privateDir !== '' ? $privateDir . DIRECTORY_SEPARATOR . 'config.php' : '';
 $articlesPath = $privateDir !== '' ? $privateDir . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'articles.json' : '';
 $pagesPath = $privateDir !== '' ? $privateDir . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'text' . DIRECTORY_SEPARATOR . 'pages.json' : '';
