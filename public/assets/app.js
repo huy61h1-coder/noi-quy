@@ -11,6 +11,7 @@
     const consent = document.getElementById("privacyConsent");
     const charCount = document.getElementById("charCount");
     const clearButton = document.getElementById("clearChat");
+    const aiAvailable = !body.classList.contains("ai-unavailable");
     const conversation = [];
     let busy = false;
 
@@ -65,15 +66,16 @@
     function setBusy(value) {
         busy = value;
         input.disabled = value;
-        sendButton.disabled = value || !consent.checked;
-        sendButton.querySelector("span").textContent = value ? "Đang tra cứu" : "Gửi câu hỏi";
+        syncSendButton();
         document.querySelectorAll(".suggestion").forEach(function (button) {
             button.disabled = value;
         });
     }
 
     function syncSendButton() {
-        sendButton.disabled = busy || !consent.checked || input.value.trim().length === 0;
+        sendButton.disabled = busy || input.value.trim().length === 0;
+        sendButton.querySelector("span").textContent = busy ? "Đang tra cứu" :
+            (aiAvailable && consent.checked ? "Hỏi AI" : "Tra cứu");
     }
 
     consent.addEventListener("change", syncSendButton);
@@ -104,7 +106,7 @@
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
         const question = input.value.trim();
-        if (!question || busy || !consent.checked) return;
+        if (!question || busy) return;
 
         const history = conversation.slice(-8);
         conversation.push({ role: "user", content: question });
@@ -128,14 +130,14 @@
                     question: question,
                     history: history,
                     csrf: csrf,
-                    consent: consent.checked
+                    consent: aiAvailable && consent.checked
                 })
             });
-            const result = await response.json();
+            const result = await response.json().catch(function () { return null; });
             loading.remove();
 
-            if (!response.ok || !result.ok) {
-                throw new Error(result.error || "Chưa thể tra cứu. Vui lòng thử lại sau.");
+            if (!response.ok || !result?.ok) {
+                throw new Error(result?.error || "Máy chủ chưa trả được kết quả tra cứu. Vui lòng thử lại sau.");
             }
 
             conversation.push({ role: "assistant", content: result.answer });

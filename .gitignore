@@ -1,5 +1,5 @@
-private/config.php
+node_modules/
 .env
+.env.*
+!.env.example
 *.log
-.ocr-cache/
-private/knowledge/pages/
