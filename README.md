@@ -52,4 +52,3 @@ Nếu Mắt Bão đặt thư mục riêng ở vị trí khác, cấu hình biế
 - Văn bản ghi ngày trên trang ký là 01/11/2023; chưa xác minh đó là ngày hiệu lực hoặc phiên bản mới nhất.
 
 Chi phí phụ thuộc mô hình và lượng văn bản gửi mỗi lượt. Có thể đổi tên mô hình trong `private/config.php`.
-
