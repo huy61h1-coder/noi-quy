@@ -43,13 +43,7 @@
             sources.forEach(function (source) {
                 const chip = document.createElement("span");
                 chip.className = "source-chip";
-                const printedPages = Array.isArray(source.printed_pages) ? source.printed_pages : [];
-                const pageLabel = printedPages.length > 0
-                    ? "tr. in " + printedPages.join(", ")
-                    : "tr. in " + source.page_start;
-                chip.textContent = source.article > 0
-                    ? "Điều " + source.article + " · " + pageLabel
-                    : pageLabel;
+                chip.textContent = source.article > 0 ? "Điều " + source.article : source.title;
                 chip.title = source.title || "";
                 sourceList.appendChild(chip);
             });

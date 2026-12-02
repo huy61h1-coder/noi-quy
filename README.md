@@ -1,6 +1,6 @@
 # Trợ lý Nội quy Lao động AEON Việt Nam
 
-Ứng dụng Node.js tra cứu văn bản OCR của 69 Điều. Giao diện, API và dữ liệu chạy cùng một dịch vụ. Kho OCR nằm ở thư mục private và được máy chủ đọc khi khởi động.
+Ứng dụng Node.js tra cứu 69 Điều từ bản Word đối chiếu. Giao diện, API và dữ liệu chạy cùng một dịch vụ. Kho văn bản nằm ở thư mục private và được máy chủ đọc khi khởi động.
 
 ## Triển khai trên Mắt Bão Vibe Host
 
@@ -14,8 +14,8 @@ Xem [hướng dẫn chính thức của Mắt Bão về Vibe Host](https://wiki.
 
 ## Tra cứu và dữ liệu
 
-Chế độ **Tra cứu** tìm các đoạn OCR và hiện trang in mà không gọi OpenAI. Chế độ **Hỏi AI** gửi câu hỏi, tối đa tám tin nhắn gần đây và các đoạn OCR có liên quan sau khi người dùng đồng ý. Máy chủ đọc khóa từ biến môi trường. Mô hình mặc định là **gpt-4.1-mini**.
+Chế độ **Tra cứu** tìm các đoạn văn bản và hiện số Điều mà không gọi OpenAI. Chế độ **Hỏi AI** gửi câu hỏi, tối đa tám tin nhắn gần đây và các đoạn văn bản có liên quan sau khi người dùng đồng ý. Máy chủ đọc khóa từ biến môi trường. Mô hình mặc định là **gpt-4.1-mini**.
 
-Phiên và giới hạn yêu cầu nằm trong bộ nhớ máy chủ, có thể đặt lại khi triển khai phiên bản mới. Hội thoại nằm trong bộ nhớ của tab. Kho OCR và mục lục nằm trong mã nguồn, nên tra cứu không cần cơ sở dữ liệu. Ảnh và PDF gốc được giữ riêng.
+Phiên và giới hạn yêu cầu nằm trong bộ nhớ máy chủ, có thể đặt lại khi triển khai phiên bản mới. Hội thoại nằm trong bộ nhớ của tab. Kho văn bản và mục lục nằm trong mã nguồn, nên tra cứu không cần cơ sở dữ liệu. Ảnh và PDF gốc được giữ riêng.
 
-Tám trang có điểm OCR thấp được liệt kê trong **private/knowledge/text/ocr-review.md**. Hãy đối chiếu tài liệu gốc khi cần xác nhận số liệu hoặc thời hạn.
+Nguồn tra cứu là bản Word đối chiếu. Trợ lý dẫn theo Điều và Khoản vì tệp Word không chứa mốc trang in của bản ảnh.
