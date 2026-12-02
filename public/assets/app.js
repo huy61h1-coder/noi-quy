@@ -91,6 +91,23 @@
         syncSendButton();
     });
 
+    input.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+        if (event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        if (event.repeat || busy) return;
+
+        if (event.altKey) {
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            if (input.value.length - (end - start) >= input.maxLength) return;
+            input.setRangeText("\n", start, end, "end");
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        } else if (!event.shiftKey && !sendButton.disabled && input.value.trim()) {
+            form.requestSubmit(sendButton);
+        }
+    });
+
     document.querySelectorAll(".suggestion").forEach(function (button) {
         button.addEventListener("click", function () {
             input.value = button.dataset.query || "";
