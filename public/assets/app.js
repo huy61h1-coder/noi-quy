@@ -32,7 +32,20 @@
         label.textContent = role === "user" ? "BẠN" : "TRỢ LÝ NỘI QUY";
 
         const paragraph = document.createElement("p");
-        paragraph.textContent = text;
+        if (role === "user") {
+            paragraph.textContent = text;
+        } else {
+            const parts = text.split(/\*\*([^\n*]+)\*\*/g);
+            parts.forEach(function (part, index) {
+                if (index % 2 === 0) {
+                    paragraph.append(document.createTextNode(part));
+                } else {
+                    const strong = document.createElement("strong");
+                    strong.textContent = part;
+                    paragraph.append(strong);
+                }
+            });
+        }
 
         bodyElement.appendChild(label);
         bodyElement.appendChild(paragraph);
