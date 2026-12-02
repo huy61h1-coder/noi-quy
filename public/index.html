@@ -25,46 +25,10 @@
         </header>
 
         <main class="layout">
-            <aside class="intro">
-                <p class="eyebrow">HỎI ĐÁP NỘI BỘ</p>
-                <h1>Điều gì trong nội quy đang cần bạn tra cứu?</h1>
-                <p class="intro-text">Hỏi bằng ngôn ngữ tự nhiên. Trợ lý tra cứu toàn văn đã chuyển thành chữ, tìm điều khoản liên quan và dẫn số Điều, Khoản.</p>
-
-                <section class="source-card" aria-labelledby="source-title">
-                    <div class="card-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4v12.5H6z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg>
-                    </div>
-                    <div>
-                        <h2 id="source-title">Nguồn đang dùng</h2>
-                        <p>Nội Quy Lao Động AEON Việt Nam</p>
-                        <span>Trang ký tên ghi 01/11/2023</span>
-                    </div>
-                </section>
-
-                <section class="privacy-card" aria-labelledby="privacy-title">
-                    <div class="privacy-heading">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-                        <h2 id="privacy-title">Trước khi bắt đầu</h2>
-                    </div>
-                    <p class="local-mode">Bạn có thể tra cứu trực tiếp bản Word đối chiếu và xem số Điều, Khoản liên quan.</p>
-                    <p class="remote-mode">Nếu bật hỏi AI, câu hỏi, hội thoại gần đây và các đoạn văn bản liên quan sẽ được gửi đến OpenAI để tạo câu trả lời. Tránh nhập mã nhân viên hoặc dữ liệu cá nhân.</p>
-                    <label class="consent-row remote-mode">
-                        <input id="privacyConsent" type="checkbox">
-                        <span>Tôi đồng ý gửi nội dung trên để hỏi AI.</span>
-                    </label>
-                </section>
-
-                <div class="scope-note">
-                    <span class="scope-mark" aria-hidden="true">i</span>
-                    <p>Trợ lý giải thích nội quy, không tự kết luận vi phạm hay quyết định hình thức xử lý. Với chữ hoặc số chưa rõ, hãy xác nhận với Nhân sự.</p>
-                </div>
-            </aside>
-
             <section class="chat-panel" aria-label="Trò chuyện về nội quy">
                 <div class="chat-heading">
                     <div>
-                        <p class="eyebrow">TRỢ LÝ TRA CỨU</p>
-                        <h2>Trao đổi về nội quy</h2>
+                        <h1>Trao đổi về nội quy</h1>
                     </div>
                     <button class="clear-button" id="clearChat" type="button" title="Xóa hội thoại trên trình duyệt">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
@@ -99,14 +63,14 @@
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
                         </button>
                     </div>
+                    <label class="consent-row remote-mode">
+                        <input id="privacyConsent" type="checkbox">
+                        <span>Tôi đồng ý gửi câu hỏi, hội thoại gần đây và đoạn nội quy liên quan đến OpenAI để hỏi AI.</span>
+                    </label>
                 </form>
                 <p class="footnote">Câu trả lời dựa trên bản Word đối chiếu được cung cấp; trang ký tên ghi ngày 01/11/2023. Hãy xác nhận các chi tiết quan trọng với Nhân sự.</p>
             </section>
         </main>
-        <footer class="footer">
-            <span>Trợ lý phục vụ tra cứu nội quy lao động</span>
-            <span>Không thay thế xác nhận chính thức từ Phòng Nhân sự</span>
-        </footer>
     </div>
 </body>
 </html>
